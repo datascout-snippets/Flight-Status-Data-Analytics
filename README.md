@@ -1,30 +1,48 @@
-# Flight Status & Air Traffic Analysis
+# Flight Status and Air Traffic Analysis
 
-Two-page Power BI dashboard analyzing U.S. domestic flight punctuality and airport traffic patterns.
+**Are flights failing because they are cancelled, or because they run late?**
 
-## Objective
-Airlines and airports both care about delays but look at the problem differently — airlines want to know *which carrier* and *which day* underperforms, while airports care about *when* traffic peaks. This project builds a page for each view.
+A Power BI dashboard on flight status across 10 airlines.
 
-## Tools
-Power BI (map visuals, slicers, drill-through)
+![Flight dashboard 1](Analytics%20Dashboard/Data%20Dashboard%201.jpg)
 
-## Page 1: Flight Status Analysis
-- On-Time vs Delayed vs Cancelled breakdown: 269K on-time (59%), 174K delayed (38%), 10K cancelled (2%)
-- Same breakdown re-cut by day of week to check whether delays cluster on specific weekdays
-- Average delay minutes tracked as a headline KPI
-- Avg. delay by airline, split by year (2009–2011), covering 10 carriers including Delta, United, American, Southwest, and regional carriers (AirTran, Comair, Mesa, ExpressJet)
-- Airline filter to isolate a single carrier's performance trend
+![Flight dashboard 2](Analytics%20Dashboard/Data%20Dashboard%202.jpg)
 
-## Page 2: Air Traffic Analysis
-- Filters for Airport Origin (BWI, DCA, IAD), Day of Week, Month, and Airline
-- Map visual pinning the selected airport
-- Number of Flights by Departure Hour — a histogram showing traffic clearly peaks in the 06:00–08:00 morning window (~46K flights at 08:00), with a secondary peak around midday
+## Business question
+
+Which operational problem matters more for passengers and airlines: cancellations or delays?
+
+## Dataset
+
+- **Source:** Airline flight status dataset (`Resources/Airline Dataset.xlsx`)
+- **Dashboard population:** about 453K flights across 10 airlines
 
 ## Key findings
-- Roughly 4 in 10 flights in this dataset were delayed — cancellations are a small share (2%) compared to delays, so the operational problem is mostly about *lateness*, not *no-shows*
-- Delay performance varies meaningfully by airline and by year, which the year slicer makes easy to isolate
-- Airport traffic is heavily concentrated in the early-morning departure bank — relevant for staffing and gate-scheduling questions
 
-## Files
-- `flight_status_dashboard.pbix`
-- Screenshots included in this folder
+- **38% of flights were delayed, but only 2% were cancelled.** The operational issue is lateness, not no-shows.
+- Delay and cancellation rates can be compared by airline, airport and time period using the dashboard filters.
+
+## Tools
+
+Power BI (interactive filters).
+
+## Repository structure
+
+```
+Analytics Dashboard/
+  Data Dashboard 1.jpg
+  Data Dashboard 2.jpg
+  Dashboard/Flight status Analysics.pbix    open in Power BI Desktop
+  Dashboard/Flight status Analytics.pdf     static export
+Resources/
+  Airline Dataset.xlsx
+```
+
+## Author
+
+Gyan Prakash Patra · [LinkedIn](https://www.linkedin.com/in/gyan-prakash-patra-037671141/) · patra.gyanprakash@gmail.com
+
+<!--
+BEFORE PUBLISHING: the raw Excel file totals about 473K flights, while the dashboard shows 453K (likely rows with a blank airport were excluded).
+Add one line explaining which rows you excluded and why.
+-->
